@@ -1,0 +1,47 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: emailservice
+  namespace: microservices
+  labels:
+    app: emailservice
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: emailservice
+  template:
+    metadata:
+      labels:
+        app: emailservice
+    spec:
+      containers:
+      - name: service
+        image: gcr.io/google-samples/microservices-demo/emailservice:v0.8.0
+        ports:
+        - containerPort: 8080
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi   
+          limits:
+            cpu: 200m
+            memory: 256Mi
+      env:
+      - name: PORT
+        value: "8080"  
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: emailservice
+  namespace: microservices
+spec:
+  selector:
+    app: emailservice
+  ports:
+    - protocol: TCP
+      port: 5000
+      targetPort: 8080
+  type: ClusterIP
