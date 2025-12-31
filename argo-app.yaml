@@ -1,0 +1,17 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: microservices
+spec:
+  destination:
+    namespace: microservices
+    server: https://kubernetes.default.svc
+  source:
+    path: K8S
+    repoURL: https://github.com/mostafagheta/kubernetes_microservices
+    targetRevision: HEAD
+  sources: []
+  project: default
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
